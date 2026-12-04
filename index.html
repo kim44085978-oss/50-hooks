@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CTRL + AI + STASHA // 50 хуков для Reels</title>
+  <meta name="description" content="50 проверенных хуков для Instagram Reels от CTRL + AI + STASHA — Без нервов, на нейро. Не снимаю — генерю." />
+  <style>
+    :root {
+      --bg-sand: #EFE9DF;
+      --bg-card: #F7F3EC;
+      --olive-dark: #333C06;
+      --olive-mid: #5A6214;
+      --pink: #DF487B;
+      --ink: #1B1B18;
+      --muted: #5C574F;
+      --hairline: rgba(27, 27, 24, 0.15);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-sand);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button { font-family: inherit; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    .font-display {
+      font-family: "Impact", "Arial Narrow", "Helvetica Condensed", "Franklin Gothic Condensed", sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      line-height: 0.9;
+    }
+
+    .font-mono-ed {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* TOP HEADER */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid var(--hairline);
+      background: rgba(239, 233, 223, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+      font-size: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 2px solid var(--olive-dark);
+      padding-bottom: 2px;
+      user-select: none;
+    }
+
+    .brand-name {
+      font-size: 20px;
+      color: var(--olive-dark);
+      line-height: 1;
+    }
+
+    .brand-spark {
+      color: var(--pink);
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .brand-tg {
+      margin-left: 4px;
+      padding: 2px 6px;
+      font-size: 10px;
+      background: var(--olive-dark);
+      color: var(--bg-sand);
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .saved-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .saved-toggle:hover, .saved-toggle.active { color: var(--pink); }
+
+    .saved-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 6px;
+      font-size: 11px;
+      border-radius: 2px;
+      background: var(--olive-dark);
+      color: var(--bg-sand);
+    }
+
+    .copy-saved-btn {
+      padding: 5px 10px;
+      font-size: 11px;
+      background: transparent;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .copy-saved-btn:hover {
+      background: var(--olive-dark);
+      border-color: var(--olive-dark);
+      color: var(--bg-sand);
+    }
+
+    /* HERO */
+    .hero {
+      padding: 44px 0 32px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .hero-kicker {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .hero-kicker-line {
+      width: 32px;
+      height: 1px;
+      background: var(--ink);
+      display: inline-block;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(3.4rem, 8.5vw, 6.8rem);
+      color: var(--olive-dark);
+      user-select: none;
+    }
+
+    .hero-title .mid { color: var(--olive-mid); }
+
+    .hero-right {
+      padding-top: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .hero-slashes {
+      font-size: 14px;
+      letter-spacing: 0.14em;
+      margin-bottom: 10px;
+    }
+
+    .hero-manifest {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.6;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 500;
+    }
+
+    .hero-meta-row {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .hero-plus {
+      font-size: 18px;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .hero-format {
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-format-label { font-size: 11px; color: var(--muted); }
+    .hero-format-text { font-size: 12.5px; font-weight: 600; margin-top: 3px; }
+
+    .dot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 4px);
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .dot-grid span {
+      width: 4px;
+      height: 4px;
+      border-radius: 9999px;
+      background: var(--ink);
+      display: block;
+    }
+
+    /* CONTROLS */
+    .controls {
+      padding: 24px 0 18px;
+    }
+
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      max-width: 440px;
+      padding: 10px 14px;
+      font-size: 14px;
+      background: var(--bg-card);
+      border: 1px solid rgba(27, 27, 24, 0.22);
+      color: var(--ink);
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--olive-dark); }
+    .search-input::placeholder { color: #8A8277; }
+
+    .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .random-btn {
+      padding: 9px 14px;
+      background: var(--pink);
+      color: #FFFFFF;
+      border: none;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.16s ease;
+    }
+    .random-btn:hover { opacity: 0.9; }
+
+    .cat-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      white-space: nowrap;
+    }
+
+    .cat-btn {
+      padding: 8px 14px;
+      font-size: 12px;
+      border: 1px solid rgba(27, 27, 24, 0.22);
+      background: var(--bg-card);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .cat-btn:hover { border-color: var(--olive-dark); }
+    .cat-btn.active {
+      background: var(--olive-dark);
+      color: var(--bg-sand);
+      border-color: var(--olive-dark);
+    }
+
+    /* GRID */
+    .hooks-section { padding-bottom: 64px; }
+
+    .hooks-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .hook-card {
+      background: var(--bg-card);
+      border: 1px solid var(--hairline);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .hook-card:hover {
+      border-color: var(--olive-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(51, 60, 6, 0.08);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-num {
+      font-size: 24px;
+      color: var(--olive-dark);
+      line-height: 1;
+    }
+
+    .card-cat {
+      font-size: 11px;
+      color: var(--olive-mid);
+      border: 1px solid rgba(90, 98, 20, 0.28);
+      background: rgba(90, 98, 20, 0.06);
+      padding: 2px 8px;
+    }
+
+    .save-btn {
+      font-size: 11px;
+      padding: 4px 8px;
+      border: 1px solid rgba(27, 27, 24, 0.22);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .save-btn:hover { border-color: var(--pink); color: var(--pink); }
+    .save-btn.saved {
+      border-color: var(--pink);
+      background: var(--pink);
+      color: #FFFFFF;
+    }
+
+    .hook-text {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .hook-var {
+      background: rgba(223, 72, 123, 0.12);
+      color: #A82252;
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+
+    .card-bottom {
+      padding-top: 12px;
+      border-top: 1px solid rgba(27, 27, 24, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-tip {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      padding: 7px 12px;
+      font-size: 11px;
+      background: var(--olive-dark);
+      color: var(--bg-sand);
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.16s ease;
+    }
+    .copy-btn:hover { background: var(--pink); }
+
+    .empty-state {
+      display: none;
+      padding: 56px 20px;
+      text-align: center;
+      border: 1px dashed rgba(27, 27, 24, 0.25);
+      background: var(--bg-card);
+    }
+    .empty-state.show { display: block; }
+
+    /* FOOTER */
+    .footer {
+      border-top: 1px solid var(--hairline);
+      background: var(--olive-dark);
+      color: var(--bg-sand);
+      padding: 40px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .footer-kicker { font-size: 12px; color: #D5C9B8; margin-bottom: 8px; }
+    .footer-title { margin: 0; font-size: clamp(1.8rem, 4vw, 2.4rem); color: var(--bg-sand); }
+    .footer-desc { margin: 12px 0 0; font-size: 14px; color: #DDD3C7; max-width: 580px; line-height: 1.55; }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .footer-brand-name { font-size: 28px; color: var(--bg-sand); line-height: 1; }
+    .footer-brand-sub { font-size: 12px; color: #D5C9B8; }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--olive-dark);
+      color: var(--bg-sand);
+      padding: 12px 18px;
+      font-size: 12.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-left: 4px solid var(--pink);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hooks-grid { grid-template-columns: 1fr; }
+      .brand-sub, .copy-saved-btn, .brand-tg { display: none; }
+      .container { padding: 0 16px; }
+      .hero { padding: 28px 0 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner font-mono-ed">
+      <div class="brand-group">
+        <div class="brand-lockup">
+          <span class="font-display brand-name">CTRL + AI + STASHA</span>
+          <span class="brand-spark">✦</span>
+          <span class="brand-tg">TG</span>
+        </div>
+        <span class="brand-sub">БЕЗ НЕРВОВ, НА НЕЙРО</span>
+      </div>
+      <div class="top-actions">
+        <button id="toggleSavedBtn" type="button" class="saved-toggle font-mono-ed">
+          <span>SAVED</span>
+          <span id="savedCountBadge" class="saved-badge">0</span>
+        </button>
+        <button id="copySavedBtn" type="button" class="copy-saved-btn font-mono-ed">
+          КОПИРОВАТЬ ИЗБРАННЫЕ
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-kicker font-mono-ed">
+          <span>01 / 50</span>
+          <span class="hero-kicker-line"></span>
+          <span>БЕЗ НЕРВОВ, НА НЕЙРО ✦ НЕ СНИМАЮ — ГЕНЕРЮ</span>
+        </div>
+        <h1 class="hero-title font-display">
+          50 ХУКОВ<br />
+          <span class="mid">ДЛЯ</span> REELS
+        </h1>
+      </div>
+
+      <div class="hero-right">
+        <div>
+          <div class="hero-slashes font-mono-ed">///</div>
+          <p class="hero-manifest">
+            ЭТА БАЗА — 50 ПРОВЕРЕННЫХ ПЕРВЫХ ФРАЗ, КОТОРЫЕ ОСТАНАВЛИВАЮТ СКРОЛЛ ЗА 1.5 СЕКУНДЫ, ПОДНИМАЮТ ДОСМОТРЫ И ПЕРЕВОДЯТ ЗРИТЕЛЕЙ В ПОДПИСЧИКОВ ЧЕРЕЗ ВОРОНКУ В ДИРЕКТЕ.
+          </p>
+          <div class="hero-meta-row font-mono-ed">
+            <span>EST. 2026</span>
+            <span class="hero-plus">+</span>
+          </div>
+        </div>
+
+        <div class="hero-format">
+          <div>
+            <div class="hero-format-label font-mono-ed">ФОРМАТ</div>
+            <div class="hero-format-text">Нажми на хук → скопируй → вставь в сценарий</div>
+          </div>
+          <div class="dot-grid" aria-hidden="true">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="controls">
+    <div class="container">
+      <div class="controls-top">
+        <input
+          id="searchInput"
+          class="search-input"
+          type="text"
+          placeholder="Поиск по слову или теме (например: ошибка, деньги, нейро)..."
+        />
+        <div class="controls-right font-mono-ed">
+          <span>ПОКАЗАНО: <strong id="shownCount" style="color: var(--ink);">50</strong> / 50</span>
+          <button id="randomHookBtn" type="button" class="random-btn font-mono-ed">
+            СЛУЧАЙНЫЙ ХУК ✦
+          </button>
+        </div>
+      </div>
+      <div id="categoryBar" class="cat-bar"></div>
+    </div>
+  </section>
+
+  <main class="hooks-section">
+    <div class="container">
+      <div id="hooksGrid" class="hooks-grid"></div>
+      <div id="emptyState" class="empty-state">
+        <div class="font-display" style="font-size: 30px; color: var(--olive-dark); margin-bottom: 8px;">НИЧЕГО НЕ НАЙДЕНО</div>
+        <p style="font-size: 14px; color: var(--muted); margin: 0 0 16px;">Попробуйте сбросить фильтр или изменить запрос.</p>
+        <button id="resetFiltersBtn" type="button" class="copy-btn font-mono-ed">ПОКАЗАТЬ ВСЕ 50 ХУКОВ</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-kicker font-mono-ed">/// БЕЗ НЕРВОВ, НА НЕЙРО ✦ НЕ СНИМАЮ — ГЕНЕРЮ</div>
+        <h2 class="footer-title font-display">ХУК + СМЫСЛ + КОДОВОЕ СЛОВО = РОСТ</h2>
+        <p class="footer-desc">
+          Возьми любой хук из списка, подставь свою нишу в выделенные поля, запиши ролик (или сгенерируй с нейродвойником) и в конце попроси написать кодовое слово в комментариях — бот автоматически проверит подписку и выдаст подарок.
+        </p>
+      </div>
+      <div>
+        <div class="footer-brand">
+          <span class="font-display footer-brand-name">CTRL + AI + STASHA</span>
+          <span style="color: var(--pink); font-size: 20px; line-height: 1;">✦</span>
+        </div>
+        <div class="footer-brand-sub font-mono-ed">TELEGRAM CHANNEL // GROWTH SYSTEM</div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Скопировано в буфер обмена</div>
+
+  <script>
+    const CATEGORIES = [
+      { id: "all", label: "Все 50" },
+      { id: "provocation", label: "Провокация и слом" },
+      { id: "pain", label: "Боль и узнавание" },
+      { id: "numbers", label: "Цифры и контраст" },
+      { id: "mistakes", label: "Ошибки и секреты" },
+      { id: "story", label: "Личный опыт" },
+      { id: "funnel", label: "Под воронку в Директ" }
+    ];
+
+    const HOOKS = [
+      { id: 1, cat: "provocation", text: "Хватит делать [привычное действие], если хочешь реально расти в [ниша].", tip: "Прямой запрет ломает автопилот зрителя." },
+      { id: 2, cat: "provocation", text: "Непопулярное мнение: [популярный совет] больше не работает в 2026 году.", tip: "Запускает споры в комментариях и бустит охваты." },
+      { id: 3, cat: "provocation", text: "Я удалила бы 80% контента в [ниша], потому что он только мешает продавать.", tip: "Сильная позиция вызывает интерес: «почему?»" },
+      { id: 4, cat: "provocation", text: "Если ты всё ещё [старый способ], ты буквально даришь клиентов конкурентам.", tip: "Бьёт в страх упущенной выгоды." },
+      { id: 5, cat: "provocation", text: "Никто об этом не говорит вслух, но [неочевидная правда в вашей нише].", tip: "Создаёт эффект инсайда." },
+      { id: 6, cat: "provocation", text: "Забудь всё, чему тебя учили про [тема] — вот как это работает на самом деле.", tip: "Отлично работает перед быстрым разбором на 3 шага." },
+      { id: 7, cat: "provocation", text: "Тебе не нужен [дорогой/сложный инструмент], чтобы получить [желанный результат].", tip: "Снимает барьер и сразу даёт надежду." },
+      { id: 8, cat: "provocation", text: "Звучит грубо, но именно из-за этой привычки у тебя до сих пор нет [результат].", tip: "Жёсткий триггер внимания, важно дальше дать мягкую пользу." },
+      { id: 9, cat: "provocation", text: "Все гонятся за [метрика А], а деньги на самом деле приносит [метрика Б].", tip: "Переворачивает фокус зрителя." },
+
+      { id: 10, cat: "pain", text: "Устала тратить по [число] часов на [рутина], а в ответ — тишина?", tip: "Мгновенное «это про меня»." },
+      { id: 11, cat: "pain", text: "То чувство, когда ты всё делаешь «правильно», но [главная боль] всё равно не решается.", tip: "Высокий процент сохранений и репостов." },
+      { id: 12, cat: "pain", text: "Если у тебя [симптом проблемы], досмотри это видео до конца — сэкономишь месяцы.", tip: "Чёткое обещание пользы за просмотр." },
+      { id: 13, cat: "pain", text: "Почему у одних [результат] выходит легко, а ты выгораешь на каждом шаге?", tip: "Вызывает желание узнать «секретный ингредиент»." },
+      { id: 14, cat: "pain", text: "Перестань винить себя за [проблема] — причина вообще не в тебе.", tip: "Снимает вину и формирует доверие к автору." },
+      { id: 15, cat: "pain", text: "Узнаёшь себя? Сначала [действие 1], потом [действие 2], и снова ноль результата.", tip: "Визуализирует замкнутый круг зрителя." },
+      { id: 16, cat: "pain", text: "Самый обидный момент в [ниша] — это когда [типичная ситуация]. Вот как я это закрыла.", tip: "Связывает боль с конкретным решением." },
+      { id: 17, cat: "pain", text: "Если ты открываешь [инструмент/приложение] и просто смотришь в пустой экран — сохраняй.", tip: "Прямой триггер на сохранение с 1-й секунды." },
+      { id: 18, cat: "pain", text: "Ты теряешь [деньги / время / охваты] каждый день, пока откладываешь [простое действие].", tip: "Включает срочность." },
+
+      { id: 19, cat: "numbers", text: "Как я заменила [5 часов съёмок] на [15 минут с нейродвойником] без потери качества.", tip: "Идеально для темы ИИ и автоматизации." },
+      { id: 20, cat: "numbers", text: "3 вещи, которые я сделала с [пустым аккаунтом], чтобы получить первые [результат].", tip: "Конкретная цифра делает ролик структурным." },
+      { id: 21, cat: "numbers", text: "До: [точка А]. После: [точка Б]. И между ними — всего одно изменение.", tip: "Контраст «до/после» — классика высоких досмотров." },
+      { id: 22, cat: "numbers", text: "1 минута на настройку, которая будет приводить тебе [подписчиков/клиентов] 24/7.", tip: "Минимальное усилие → максимальный эффект." },
+      { id: 23, cat: "numbers", text: "Я протестировала [7 инструментов / 10 связок] — и оставила только одну.", tip: "Экономит время зрителя, позиционирует вас как эксперта." },
+      { id: 24, cat: "numbers", text: "Всего 2 строчки в [шапке / сценарии / воронке], которые удваивают [метрика].", tip: "Ощущение «быстрой победы»." },
+      { id: 25, cat: "numbers", text: "Как сделать [результат] с нуля, даже если у тебя сейчас 0 подписчиков и нет бюджета.", tip: "Широкий охват на новичков." },
+      { id: 26, cat: "numbers", text: "Формула 3-3-3 для [задача], после которой всё встаёт на свои места.", tip: "Люди обожают запоминающиеся авторские формулы." },
+      { id: 27, cat: "numbers", text: "Сколько реально стоит [услуга/система] в 2026 году — показываю цифры без прикрас.", tip: "Честные цифры всегда собирают высокий интерес." },
+
+      { id: 28, cat: "mistakes", text: "3 тихие ошибки в [тема], которые режут твои [охваты / продажи] в два раза.", tip: "Слово «тихие» интригует — хочется проверить себя." },
+      { id: 29, cat: "mistakes", text: "Я бы никогда не делала [действие], если бы начинала в [ниша] сегодня с нуля.", tip: "Экспертный фильтр, экономит чужие шишки." },
+      { id: 30, cat: "mistakes", text: "Секретная фишка [платформы/инструмента], про которую знают меньше 5% людей.", tip: "Даёт ощущение эксклюзива." },
+      { id: 31, cat: "mistakes", text: "Проверь свой [аккаунт / сайт / сценарий] прямо сейчас: если есть этот пункт — срочно убирай.", tip: "Интерактив заставляет досмотреть и проверить." },
+      { id: 32, cat: "mistakes", text: "Главная причина, почему твои [Reels / посты / заявки] не работают (и это не алгоритмы).", tip: "Снимает популярное оправдание и даёт реальную причину." },
+      { id: 33, cat: "mistakes", text: "Что происходит за кулисами [процесс], когда у тебя подключены [ИИ-инструменты].", tip: "Закулисье всегда вызывает любопытство." },
+      { id: 34, cat: "mistakes", text: "Не делай [действие], пока не проверишь эти 3 настройки.", tip: "Предупреждение останавливает скролл." },
+      { id: 35, cat: "mistakes", text: "Вот почему 9 из 10 человек бросают [дело] на второй неделе — и как пройти этот порог.", tip: "Сильный психологический крючок." },
+      { id: 36, cat: "mistakes", text: "Маленькая деталь в [тема], которая отличает новичка от профи с чеком [сумма].", tip: "Играет на желании выглядеть профессионально." },
+
+      { id: 37, cat: "story", text: "День [1], как я раскачиваю [пустой Instagram] с помощью ИИ и автоворонок — показываю всё честно.", tip: "Сериальный формат даёт самые лояльные подписки." },
+      { id: 38, cat: "story", text: "Раньше я думала, что [убеждение], пока не попробовала [новый метод].", tip: "Личная трансформация вызывает эмпатию." },
+      { id: 39, cat: "story", text: "Честно: я чуть не бросила [проект], но потом собрала эту систему — и всё изменилось.", tip: "Живая эмоция + открытая петля." },
+      { id: 40, cat: "story", text: "Вот что случилось, когда я доверила [задачу] своему нейродвойнику на целую неделю.", tip: "Формат эксперимента отлично вирусится." },
+      { id: 41, cat: "story", text: "Если бы мне сказали год назад, что я буду делать [результат] так просто — я бы не поверила.", tip: "Тёплый, искренний заход без давления." },
+      { id: 42, cat: "story", text: "Самый честный разбор моего [провала / запуска]: что сработало, а что слило время.", tip: "Уязвимость и честность сильно прогревают." },
+      { id: 43, cat: "story", text: "Как я собираю [недельный контент / продукт] за один вечер — пошагово показываю экран.", tip: "Практический формат «делай со мной»." },
+
+      { id: 44, cat: "funnel", text: "Я собрала [50 хуков / чек-лист / промпт], которыми пользуюсь сама — отдаю бесплатно.", tip: "В конце: «Напиши слово ХУК в комментариях — бот пришлёт ссылку»." },
+      { id: 45, cat: "funnel", text: "Не записывай это — я уже оформила готовую шпаргалку по [тема], забирай в Директ.", tip: "Снимает лень зрителя и повышает конверсию в коммент." },
+      { id: 46, cat: "funnel", text: "Хочешь получить готовую связку [инструмент А + инструмент Б], как в этом видео?", tip: "Прямой вопрос с очевидным ответом «да»." },
+      { id: 47, cat: "funnel", text: "Я потратила [20 часов], чтобы собрать эту базу по [тема], а ты заберёшь её за 1 комментарий.", tip: "Огромный контраст ценности и простоты получения." },
+      { id: 48, cat: "funnel", text: "Забирай мой готовый шаблон [чего], который экономит [X часов] каждую неделю.", tip: "Конкретная выгода → высокий CTR в ChatPlace." },
+      { id: 49, cat: "funnel", text: "Если хочешь повторить этот результат у себя — я записала пошаговый гайд с кнопками.", tip: "Отлично работает после короткой демонстрации результата." },
+      { id: 50, cat: "funnel", text: "Скину тебе бесплатный доступ к [скиллу / базе], пока он открыт — пиши [КОДОВОЕ СЛОВО].", tip: "Мягкий дедлайн ускоряет реакцию прямо сейчас." }
+    ];
+
+    let activeCategory = "all";
+    let showOnlySaved = false;
+    let searchQuery = "";
+    let savedIds = new Set();
+
+    try {
+      const raw = localStorage.getItem("stasha_hooks_saved_v1");
+      if (raw) savedIds = new Set(JSON.parse(raw));
+    } catch (e) {}
+
+    function persistSaved() {
+      try { localStorage.setItem("stasha_hooks_saved_v1", JSON.stringify([...savedIds])); } catch (e) {}
+    }
+
+    function formatHookHTML(text) {
+      return text.replace(/\[([^\]]+)\]/g, '<span class="hook-var">[$1]</span>');
+    }
+
+    function getCategoryLabel(catId) {
+      const found = CATEGORIES.find(c => c.id === catId);
+      return found ? found.label : "";
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    async function copyText(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(label || "Хук скопирован ✓");
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(label || "Хук скопирован ✓");
+      }
+    }
+
+    function updateSavedToggleUI() {
+      document.getElementById("savedCountBadge").textContent = savedIds.size;
+      document.getElementById("toggleSavedBtn").classList.toggle("active", showOnlySaved);
+    }
+
+    function renderCategories() {
+      const bar = document.getElementById("categoryBar");
+      bar.innerHTML = CATEGORIES.map(c => {
+        const active = !showOnlySaved && activeCategory === c.id;
+        return `<button type="button" data-cat="${c.id}" class="cat-btn font-mono-ed ${active ? 'active' : ''}">${c.label}</button>`;
+      }).join("");
+      bar.querySelectorAll(".cat-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          showOnlySaved = false;
+          activeCategory = btn.dataset.cat;
+          updateSavedToggleUI();
+          renderCategories();
+          renderHooks();
+        });
+      });
+    }
+
+    function getFilteredHooks() {
+      const q = searchQuery.trim().toLowerCase();
+      return HOOKS.filter(h => {
+        if (showOnlySaved && !savedIds.has(h.id)) return false;
+        if (!showOnlySaved && activeCategory !== "all" && h.cat !== activeCategory) return false;
+        if (q) {
+          const hay = (h.text + " " + h.tip + " " + getCategoryLabel(h.cat)).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderHooks() {
+      const grid = document.getElementById("hooksGrid");
+      const empty = document.getElementById("emptyState");
+      const list = getFilteredHooks();
+      document.getElementById("shownCount").textContent = list.length;
+
+      if (list.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.add("show");
+        return;
+      }
+
+      empty.classList.remove("show");
+      grid.innerHTML = list.map(h => {
+        const num = String(h.id).padStart(2, "0");
+        const isSaved = savedIds.has(h.id);
+        return `
+          <article class="hook-card" data-id="${h.id}">
+            <div>
+              <div class="card-top">
+                <div class="card-meta">
+                  <span class="card-num font-display">${num}</span>
+                  <span class="card-cat font-mono-ed">${getCategoryLabel(h.cat)}</span>
+                </div>
+                <button type="button" class="save-btn font-mono-ed ${isSaved ? 'saved' : ''}" data-id="${h.id}">
+                  ${isSaved ? '★ SAVED' : '☆ SAVE'}
+                </button>
+              </div>
+              <p class="hook-text">«${formatHookHTML(h.text)}»</p>
+            </div>
+            <div class="card-bottom">
+              <p class="card-tip">${h.tip}</p>
+              <button type="button" class="copy-btn font-mono-ed" data-id="${h.id}">КОПИРОВАТЬ</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".copy-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const hook = HOOKS.find(x => x.id === Number(btn.dataset.id));
+          if (hook) copyText(hook.text, `Хук #${String(hook.id).padStart(2, "0")} скопирован ✓`);
+        });
+      });
+
+      grid.querySelectorAll(".save-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.id);
+          if (savedIds.has(id)) {
+            savedIds.delete(id);
+            showToast("Убрано из избранного");
+          } else {
+            savedIds.add(id);
+            showToast("Добавлено в избранное ★");
+          }
+          persistSaved();
+          updateSavedToggleUI();
+          renderHooks();
+        });
+      });
+    }
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderHooks();
+    });
+
+    document.getElementById("toggleSavedBtn").addEventListener("click", () => {
+      showOnlySaved = !showOnlySaved;
+      updateSavedToggleUI();
+      renderCategories();
+      renderHooks();
+    });
+
+    document.getElementById("copySavedBtn").addEventListener("click", () => {
+      if (savedIds.size === 0) {
+        showToast("Сначала отметьте хуки кнопкой ☆ SAVE");
+        return;
+      }
+      const text = HOOKS.filter(h => savedIds.has(h.id)).map((h, i) => `${i + 1}. ${h.text}`).join("\n");
+      copyText(text, `Скопировано избранных: ${savedIds.size} ✓`);
+    });
+
+    document.getElementById("randomHookBtn").addEventListener("click", () => {
+      const pool = getFilteredHooks();
+      const source = pool.length ? pool : HOOKS;
+      const pick = source[Math.floor(Math.random() * source.length)];
+      copyText(pick.text, `Случайный хук #${String(pick.id).padStart(2, "0")} скопирован ✓`);
+      const card = document.querySelector(`article[data-id="${pick.id}"]`);
+      if (card) {
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+        card.style.borderColor = "#DF487B";
+        card.style.boxShadow = "0 0 0 3px rgba(223, 72, 123, 0.25)";
+        setTimeout(() => { card.style.borderColor = ""; card.style.boxShadow = ""; }, 1800);
+      }
+    });
+
+    document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+      activeCategory = "all";
+      showOnlySaved = false;
+      searchQuery = "";
+      document.getElementById("searchInput").value = "";
+      updateSavedToggleUI();
+      renderCategories();
+      renderHooks();
+    });
+
+    updateSavedToggleUI();
+    renderCategories();
+    renderHooks();
+  </script>
+</body>
+</html>
