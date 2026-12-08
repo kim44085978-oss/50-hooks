@@ -15,6 +15,7 @@
       --ink: #1B1B18;
       --muted: #5C574F;
       --hairline: rgba(27, 27, 24, 0.15);
+      --hairline-strong: rgba(27, 27, 24, 0.24);
     }
 
     * { box-sizing: border-box; }
@@ -65,7 +66,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
       padding: 12px 0;
       font-size: 12px;
     }
@@ -73,7 +74,8 @@
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 16px;
+      min-width: 0;
     }
 
     .brand-lockup {
@@ -83,6 +85,9 @@
       border-bottom: 2px solid var(--olive-dark);
       padding-bottom: 2px;
       user-select: none;
+      text-decoration: none;
+      color: var(--olive-dark);
+      white-space: nowrap;
     }
 
     .brand-name {
@@ -98,37 +103,55 @@
     }
 
     .brand-tg {
-      margin-left: 4px;
+      margin-left: 2px;
       padding: 2px 6px;
       font-size: 10px;
+      font-weight: 700;
       background: var(--olive-dark);
       color: var(--bg-sand);
+      border-radius: 2px;
       line-height: 1.1;
     }
 
     .brand-sub {
       color: var(--muted);
+      white-space: nowrap;
     }
 
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
+      flex-shrink: 0;
     }
 
     .saved-toggle {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: none;
-      border: none;
-      padding: 0;
-      font-size: 12px;
+      background: transparent;
+      border: 1px solid var(--hairline-strong);
+      padding: 6px 10px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--ink);
       cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
     }
-    .saved-toggle:hover, .saved-toggle.active { color: var(--pink); }
+    .saved-toggle:hover {
+      border-color: var(--pink);
+      color: var(--pink);
+    }
+    .saved-toggle.active {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: #FFFFFF;
+    }
+    .saved-toggle.active .saved-badge {
+      background: #FFFFFF;
+      color: var(--pink);
+    }
 
     .saved-badge {
       display: inline-flex;
@@ -142,18 +165,28 @@
     }
 
     .copy-saved-btn {
-      padding: 5px 10px;
+      padding: 7px 12px;
       font-size: 11px;
+      font-weight: 700;
       background: transparent;
       border: 1px solid var(--ink);
       color: var(--ink);
       cursor: pointer;
+      white-space: nowrap;
       transition: all 0.16s ease;
     }
     .copy-saved-btn:hover {
       background: var(--olive-dark);
       border-color: var(--olive-dark);
       color: var(--bg-sand);
+    }
+    .copy-saved-btn.copied {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: #FFFFFF;
+    }
+    .copy-saved-mobile {
+      display: none;
     }
 
     /* HERO */
@@ -174,9 +207,13 @@
       align-items: center;
       gap: 12px;
       margin-bottom: 14px;
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--muted);
-      flex-wrap: wrap;
+    }
+
+    .hero-kicker-num {
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .hero-kicker-line {
@@ -184,6 +221,7 @@
       height: 1px;
       background: var(--ink);
       display: inline-block;
+      flex-shrink: 0;
     }
 
     .hero-title {
@@ -270,7 +308,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .search-input {
@@ -290,7 +328,8 @@
     .controls-right {
       display: flex;
       align-items: center;
-      gap: 14px;
+      flex-wrap: wrap;
+      gap: 10px;
       font-size: 12px;
       color: var(--muted);
     }
@@ -299,30 +338,35 @@
       padding: 9px 14px;
       background: var(--pink);
       color: #FFFFFF;
-      border: none;
-      font-size: 12px;
+      border: 1px solid var(--pink);
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: opacity 0.16s ease;
+      white-space: nowrap;
+      transition: opacity 0.16s ease, background 0.16s ease;
     }
     .random-btn:hover { opacity: 0.9; }
+    .random-btn.copied {
+      background: var(--olive-dark);
+      border-color: var(--olive-dark);
+    }
 
     .cat-bar {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      white-space: nowrap;
     }
 
     .cat-btn {
-      padding: 8px 14px;
-      font-size: 12px;
+      padding: 8px 13px;
+      font-size: 11.5px;
+      font-weight: 700;
       border: 1px solid rgba(27, 27, 24, 0.22);
       background: var(--bg-card);
       color: var(--ink);
       cursor: pointer;
+      white-space: nowrap;
       transition: all 0.16s ease;
     }
     .cat-btn:hover { border-color: var(--olive-dark); }
@@ -356,6 +400,9 @@
       transform: translateY(-2px);
       box-shadow: 0 10px 26px rgba(51, 60, 6, 0.08);
     }
+    .hook-card.just-copied {
+      border-color: var(--pink);
+    }
 
     .card-top {
       display: flex;
@@ -369,16 +416,20 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
+      flex-wrap: wrap;
     }
 
     .card-num {
       font-size: 24px;
       color: var(--olive-dark);
       line-height: 1;
+      flex-shrink: 0;
     }
 
     .card-cat {
       font-size: 11px;
+      font-weight: 700;
       color: var(--olive-mid);
       border: 1px solid rgba(90, 98, 20, 0.28);
       background: rgba(90, 98, 20, 0.06);
@@ -387,11 +438,14 @@
 
     .save-btn {
       font-size: 11px;
+      font-weight: 700;
       padding: 4px 8px;
       border: 1px solid rgba(27, 27, 24, 0.22);
       background: transparent;
       color: var(--muted);
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: all 0.16s ease;
     }
     .save-btn:hover { border-color: var(--pink); color: var(--pink); }
@@ -405,14 +459,22 @@
       margin: 0;
       font-size: 16.5px;
       font-weight: 600;
-      line-height: 1.4;
+      line-height: 1.44;
       color: var(--ink);
+      cursor: pointer;
+      padding: 8px 10px;
+      margin-left: -10px;
+      margin-right: -10px;
+      transition: background-color 0.15s ease;
+    }
+    .hook-text:hover {
+      background: rgba(239, 233, 223, 0.85);
     }
 
     .hook-var {
       background: rgba(223, 72, 123, 0.12);
       color: #A82252;
-      padding: 1px 6px;
+      padding: 1px 5px;
       border-radius: 3px;
       font-weight: 600;
     }
@@ -437,17 +499,23 @@
       flex-shrink: 0;
       padding: 7px 12px;
       font-size: 11px;
+      font-weight: 700;
       background: var(--olive-dark);
       color: var(--bg-sand);
       border: none;
       cursor: pointer;
+      white-space: nowrap;
       transition: background-color 0.16s ease;
     }
     .copy-btn:hover { background: var(--pink); }
+    .copy-btn.copied {
+      background: var(--pink);
+      color: #FFFFFF;
+    }
 
     .empty-state {
       display: none;
-      padding: 56px 20px;
+      padding: 44px 20px;
       text-align: center;
       border: 1px dashed rgba(27, 27, 24, 0.25);
       background: var(--bg-card);
@@ -463,25 +531,45 @@
     }
 
     .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: 7fr 5fr;
       align-items: center;
-      justify-content: space-between;
-      gap: 24px;
+      gap: 28px;
     }
 
     .footer-kicker { font-size: 12px; color: #D5C9B8; margin-bottom: 8px; }
     .footer-title { margin: 0; font-size: clamp(1.8rem, 4vw, 2.4rem); color: var(--bg-sand); }
     .footer-desc { margin: 12px 0 0; font-size: 14px; color: #DDD3C7; max-width: 580px; line-height: 1.55; }
 
+    .footer-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+      gap: 8px;
+    }
+
     .footer-brand {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      margin-bottom: 6px;
+      text-decoration: none;
+      color: var(--bg-sand);
     }
     .footer-brand-name { font-size: 28px; color: var(--bg-sand); line-height: 1; }
-    .footer-brand-sub { font-size: 12px; color: #D5C9B8; }
+    .footer-brand-sub { font-size: 11.5px; color: #D5C9B8; }
+    .footer-tg-btn {
+      margin-top: 6px;
+      display: inline-block;
+      background: var(--pink);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 10px 18px;
+      font-size: 11.5px;
+      font-weight: 700;
+      transition: opacity 0.16s ease;
+    }
+    .footer-tg-btn:hover { opacity: 0.9; }
 
     /* TOAST */
     .toast {
@@ -492,10 +580,12 @@
       color: var(--bg-sand);
       padding: 12px 18px;
       font-size: 12.5px;
+      font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
+      border: 1px solid rgba(239, 233, 223, 0.24);
       border-left: 4px solid var(--pink);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
       opacity: 0;
       transform: translateY(12px);
       pointer-events: none;
@@ -505,11 +595,29 @@
     .toast.show { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 860px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .hooks-grid { grid-template-columns: 1fr; }
-      .brand-sub, .copy-saved-btn, .brand-tg { display: none; }
+      .hero-grid, .hooks-grid, .footer-inner { grid-template-columns: 1fr; }
+      .brand-name { font-size: 17px; }
+      .brand-sub, .copy-saved-desktop { display: none; }
+      .copy-saved-mobile { display: inline-flex; align-items: center; justify-content: center; }
       .container { padding: 0 16px; }
       .hero { padding: 28px 0 24px; }
+      .search-input { max-width: 100%; width: 100%; }
+      .controls-right { width: 100%; }
+      .controls-right .random-btn,
+      .controls-right .copy-saved-mobile {
+        flex: 1 1 auto;
+        text-align: center;
+      }
+      .footer-right {
+        align-items: flex-start;
+        text-align: left;
+      }
+      .toast {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        text-align: center;
+      }
     }
   </style>
 </head>
@@ -517,19 +625,19 @@
   <header class="topbar">
     <div class="container topbar-inner font-mono-ed">
       <div class="brand-group">
-        <div class="brand-lockup">
+        <a class="brand-lockup" href="https://t.me/stashaai" target="_blank" rel="noopener" title="Telegram-канал Ctrl + Ai + Stasha">
           <span class="font-display brand-name">CTRL + AI + STASHA</span>
           <span class="brand-spark">✦</span>
           <span class="brand-tg">TG</span>
-        </div>
+        </a>
         <span class="brand-sub">БЕЗ НЕРВОВ, НА НЕЙРО</span>
       </div>
       <div class="top-actions">
-        <button id="toggleSavedBtn" type="button" class="saved-toggle font-mono-ed">
+        <button id="toggleSavedBtn" type="button" class="saved-toggle font-mono-ed" aria-pressed="false" title="Показать только избранные">
           <span>SAVED</span>
           <span id="savedCountBadge" class="saved-badge">0</span>
         </button>
-        <button id="copySavedBtn" type="button" class="copy-saved-btn font-mono-ed">
+        <button id="copySavedBtn" type="button" class="copy-saved-btn copy-saved-desktop font-mono-ed">
           КОПИРОВАТЬ ИЗБРАННЫЕ
         </button>
       </div>
@@ -540,7 +648,7 @@
     <div class="container hero-grid">
       <div>
         <div class="hero-kicker font-mono-ed">
-          <span>01 / 50</span>
+          <span class="hero-kicker-num">01 / 50</span>
           <span class="hero-kicker-line"></span>
           <span>БЕЗ НЕРВОВ, НА НЕЙРО ✦ НЕ СНИМАЮ — ГЕНЕРЮ</span>
         </div>
@@ -583,12 +691,15 @@
           id="searchInput"
           class="search-input"
           type="text"
-          placeholder="Поиск по слову или теме (например: ошибка, деньги, нейро)..."
+          placeholder="Поиск по слову или теме..."
         />
         <div class="controls-right font-mono-ed">
           <span>ПОКАЗАНО: <strong id="shownCount" style="color: var(--ink);">50</strong> / 50</span>
           <button id="randomHookBtn" type="button" class="random-btn font-mono-ed">
             СЛУЧАЙНЫЙ ХУК ✦
+          </button>
+          <button id="copySavedBtnMobile" type="button" class="copy-saved-btn copy-saved-mobile font-mono-ed">
+            КОПИРОВАТЬ ИЗБРАННЫЕ
           </button>
         </div>
       </div>
@@ -599,9 +710,9 @@
   <main class="hooks-section">
     <div class="container">
       <div id="hooksGrid" class="hooks-grid"></div>
-      <div id="emptyState" class="empty-state">
-        <div class="font-display" style="font-size: 30px; color: var(--olive-dark); margin-bottom: 8px;">НИЧЕГО НЕ НАЙДЕНО</div>
-        <p style="font-size: 14px; color: var(--muted); margin: 0 0 16px;">Попробуйте сбросить фильтр или изменить запрос.</p>
+      <div id="emptyState" class="empty-state" role="status" aria-live="polite">
+        <div id="emptyTitle" class="font-display" style="font-size: 28px; color: var(--olive-dark); margin-bottom: 8px;">НИЧЕГО НЕ НАЙДЕНО</div>
+        <p id="emptyDesc" style="font-size: 14px; color: var(--muted); margin: 0 0 16px;">Попробуй сбросить фильтр или изменить запрос.</p>
         <button id="resetFiltersBtn" type="button" class="copy-btn font-mono-ed">ПОКАЗАТЬ ВСЕ 50 ХУКОВ</button>
       </div>
     </div>
@@ -616,12 +727,13 @@
           Возьми любой хук из списка, подставь свою нишу в выделенные поля, запиши ролик (или сгенерируй с нейродвойником) и в конце попроси написать кодовое слово в комментариях — бот автоматически проверит подписку и выдаст подарок.
         </p>
       </div>
-      <div>
-        <div class="footer-brand">
+      <div class="footer-right">
+        <a class="footer-brand" href="https://t.me/stashaai" target="_blank" rel="noopener">
           <span class="font-display footer-brand-name">CTRL + AI + STASHA</span>
           <span style="color: var(--pink); font-size: 20px; line-height: 1;">✦</span>
-        </div>
-        <div class="footer-brand-sub font-mono-ed">TELEGRAM CHANNEL // GROWTH SYSTEM</div>
+        </a>
+        <div class="footer-brand-sub font-mono-ed">TELEGRAM CHANNEL // @STASHAAI</div>
+        <a class="footer-tg-btn font-mono-ed" href="https://t.me/stashaai" target="_blank" rel="noopener">ПЕРЕЙТИ В КАНАЛ @STASHAAI →</a>
       </div>
     </div>
   </footer>
@@ -644,7 +756,7 @@
       { id: 2, cat: "provocation", text: "Непопулярное мнение: [популярный совет] больше не работает в 2026 году.", tip: "Запускает споры в комментариях и бустит охваты." },
       { id: 3, cat: "provocation", text: "Я удалила бы 80% контента в [ниша], потому что он только мешает продавать.", tip: "Сильная позиция вызывает интерес: «почему?»" },
       { id: 4, cat: "provocation", text: "Если ты всё ещё [старый способ], ты буквально даришь клиентов конкурентам.", tip: "Бьёт в страх упущенной выгоды." },
-      { id: 5, cat: "provocation", text: "Никто об этом не говорит вслух, но [неочевидная правда в вашей нише].", tip: "Создаёт эффект инсайда." },
+      { id: 5, cat: "provocation", text: "Никто об этом не говорит вслух, но [неочевидная правда в твоей нише].", tip: "Создаёт эффект инсайда." },
       { id: 6, cat: "provocation", text: "Забудь всё, чему тебя учили про [тема] — вот как это работает на самом деле.", tip: "Отлично работает перед быстрым разбором на 3 шага." },
       { id: 7, cat: "provocation", text: "Тебе не нужен [дорогой/сложный инструмент], чтобы получить [желанный результат].", tip: "Снимает барьер и сразу даёт надежду." },
       { id: 8, cat: "provocation", text: "Звучит грубо, но именно из-за этой привычки у тебя до сих пор нет [результат].", tip: "Жёсткий триггер внимания, важно дальше дать мягкую пользу." },
@@ -661,10 +773,10 @@
       { id: 18, cat: "pain", text: "Ты теряешь [деньги / время / охваты] каждый день, пока откладываешь [простое действие].", tip: "Включает срочность." },
 
       { id: 19, cat: "numbers", text: "Как я заменила [5 часов съёмок] на [15 минут с нейродвойником] без потери качества.", tip: "Идеально для темы ИИ и автоматизации." },
-      { id: 20, cat: "numbers", text: "3 вещи, которые я сделала с [пустым аккаунтом], чтобы получить первые [результат].", tip: "Конкретная цифра делает ролик структурным." },
+      { id: 20, cat: "numbers", text: "3 вещи, которые я сделала с [пустым аккаунтом], чтобы получить первый [результат].", tip: "Конкретная цифра делает ролик структурным." },
       { id: 21, cat: "numbers", text: "До: [точка А]. После: [точка Б]. И между ними — всего одно изменение.", tip: "Контраст «до/после» — классика высоких досмотров." },
       { id: 22, cat: "numbers", text: "1 минута на настройку, которая будет приводить тебе [подписчиков/клиентов] 24/7.", tip: "Минимальное усилие → максимальный эффект." },
-      { id: 23, cat: "numbers", text: "Я протестировала [7 инструментов / 10 связок] — и оставила только одну.", tip: "Экономит время зрителя, позиционирует вас как эксперта." },
+      { id: 23, cat: "numbers", text: "Я протестировала [7 инструментов / 10 связок] — и оставила только одну.", tip: "Экономит время зрителя, позиционирует тебя как эксперта." },
       { id: 24, cat: "numbers", text: "Всего 2 строчки в [шапке / сценарии / воронке], которые удваивают [метрика].", tip: "Ощущение «быстрой победы»." },
       { id: 25, cat: "numbers", text: "Как сделать [результат] с нуля, даже если у тебя сейчас 0 подписчиков и нет бюджета.", tip: "Широкий охват на новичков." },
       { id: 26, cat: "numbers", text: "Формула 3-3-3 для [задача], после которой всё встаёт на свои места.", tip: "Люди обожают запоминающиеся авторские формулы." },
@@ -692,7 +804,7 @@
       { id: 45, cat: "funnel", text: "Не записывай это — я уже оформила готовую шпаргалку по [тема], забирай в Директ.", tip: "Снимает лень зрителя и повышает конверсию в коммент." },
       { id: 46, cat: "funnel", text: "Хочешь получить готовую связку [инструмент А + инструмент Б], как в этом видео?", tip: "Прямой вопрос с очевидным ответом «да»." },
       { id: 47, cat: "funnel", text: "Я потратила [20 часов], чтобы собрать эту базу по [тема], а ты заберёшь её за 1 комментарий.", tip: "Огромный контраст ценности и простоты получения." },
-      { id: 48, cat: "funnel", text: "Забирай мой готовый шаблон [чего], который экономит [X часов] каждую неделю.", tip: "Конкретная выгода → высокий CTR в ChatPlace." },
+      { id: 48, cat: "funnel", text: "Забирай мой готовый шаблон [чего], который экономит [X часов] каждую неделю.", tip: "Конкретная выгода → высокий CTR в воронке." },
       { id: 49, cat: "funnel", text: "Если хочешь повторить этот результат у себя — я записала пошаговый гайд с кнопками.", tip: "Отлично работает после короткой демонстрации результата." },
       { id: 50, cat: "funnel", text: "Скину тебе бесплатный доступ к [скиллу / базе], пока он открыт — пиши [КОДОВОЕ СЛОВО].", tip: "Мягкий дедлайн ускоряет реакцию прямо сейчас." }
     ];
@@ -729,24 +841,49 @@
       toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
     }
 
-    async function copyText(text, label) {
+    function flashButton(btn) {
+      if (!btn) return;
+      if (!btn.dataset.origText) btn.dataset.origText = btn.textContent;
+      btn.textContent = "СКОПИРОВАНО ✓";
+      btn.classList.add("copied");
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(() => {
+        btn.textContent = btn.dataset.origText;
+        btn.classList.remove("copied");
+      }, 1600);
+    }
+
+    function flashCard(card) {
+      if (!card) return;
+      card.classList.add("just-copied");
+      clearTimeout(card._flashTimer);
+      card._flashTimer = setTimeout(() => card.classList.remove("just-copied"), 800);
+    }
+
+    async function copyText(text, label, btn, card) {
       try {
         await navigator.clipboard.writeText(text);
-        showToast(label || "Хук скопирован ✓");
       } catch (e) {
         const ta = document.createElement("textarea");
         ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
         document.body.appendChild(ta);
         ta.select();
         document.execCommand("copy");
         document.body.removeChild(ta);
-        showToast(label || "Хук скопирован ✓");
       }
+      flashButton(btn);
+      flashCard(card);
+      showToast(label || "Хук скопирован ✓");
     }
 
     function updateSavedToggleUI() {
+      const toggleBtn = document.getElementById("toggleSavedBtn");
       document.getElementById("savedCountBadge").textContent = savedIds.size;
-      document.getElementById("toggleSavedBtn").classList.toggle("active", showOnlySaved);
+      toggleBtn.classList.toggle("active", showOnlySaved);
+      toggleBtn.setAttribute("aria-pressed", String(showOnlySaved));
     }
 
     function renderCategories() {
@@ -782,11 +919,20 @@
     function renderHooks() {
       const grid = document.getElementById("hooksGrid");
       const empty = document.getElementById("emptyState");
+      const emptyTitle = document.getElementById("emptyTitle");
+      const emptyDesc = document.getElementById("emptyDesc");
       const list = getFilteredHooks();
       document.getElementById("shownCount").textContent = list.length;
 
       if (list.length === 0) {
         grid.innerHTML = "";
+        if (showOnlySaved && savedIds.size === 0) {
+          emptyTitle.textContent = "ПОКА НЕТ СОХРАНЁННЫХ ХУКОВ";
+          emptyDesc.textContent = "Нажимай «☆ SAVE» на нужных карточках — избранные хуки сохранятся здесь автоматически.";
+        } else {
+          emptyTitle.textContent = "НИЧЕГО НЕ НАЙДЕНО";
+          emptyDesc.textContent = "Попробуй сбросить фильтр или изменить запрос.";
+        }
         empty.classList.add("show");
         return;
       }
@@ -807,7 +953,7 @@
                   ${isSaved ? '★ SAVED' : '☆ SAVE'}
                 </button>
               </div>
-              <p class="hook-text">«${formatHookHTML(h.text)}»</p>
+              <p class="hook-text" data-id="${h.id}" title="Нажми, чтобы скопировать">«${formatHookHTML(h.text)}»</p>
             </div>
             <div class="card-bottom">
               <p class="card-tip">${h.tip}</p>
@@ -820,7 +966,18 @@
       grid.querySelectorAll(".copy-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           const hook = HOOKS.find(x => x.id === Number(btn.dataset.id));
-          if (hook) copyText(hook.text, `Хук #${String(hook.id).padStart(2, "0")} скопирован ✓`);
+          const card = btn.closest(".hook-card");
+          if (hook) copyText(hook.text, `Хук #${String(hook.id).padStart(2, "0")} скопирован ✓`, btn, card);
+        });
+      });
+
+      grid.querySelectorAll(".hook-text").forEach(p => {
+        p.addEventListener("click", () => {
+          if (window.getSelection && window.getSelection().toString().length > 0) return;
+          const hook = HOOKS.find(x => x.id === Number(p.dataset.id));
+          const card = p.closest(".hook-card");
+          const btn = card ? card.querySelector(".copy-btn") : null;
+          if (hook) copyText(hook.text, `Хук #${String(hook.id).padStart(2, "0")} скопирован ✓`, btn, card);
         });
       });
 
@@ -853,21 +1010,28 @@
       renderHooks();
     });
 
-    document.getElementById("copySavedBtn").addEventListener("click", () => {
+    function handleCopySaved(btn) {
       if (savedIds.size === 0) {
-        showToast("Сначала отметьте хуки кнопкой ☆ SAVE");
+        showToast("Сначала отметь хуки кнопкой ☆ SAVE");
         return;
       }
       const text = HOOKS.filter(h => savedIds.has(h.id)).map((h, i) => `${i + 1}. ${h.text}`).join("\n");
-      copyText(text, `Скопировано избранных: ${savedIds.size} ✓`);
+      copyText(text, `Скопировано избранных: ${savedIds.size} ✓`, btn, null);
+    }
+
+    document.getElementById("copySavedBtn").addEventListener("click", function () {
+      handleCopySaved(this);
+    });
+    document.getElementById("copySavedBtnMobile").addEventListener("click", function () {
+      handleCopySaved(this);
     });
 
-    document.getElementById("randomHookBtn").addEventListener("click", () => {
+    document.getElementById("randomHookBtn").addEventListener("click", function () {
       const pool = getFilteredHooks();
       const source = pool.length ? pool : HOOKS;
       const pick = source[Math.floor(Math.random() * source.length)];
-      copyText(pick.text, `Случайный хук #${String(pick.id).padStart(2, "0")} скопирован ✓`);
       const card = document.querySelector(`article[data-id="${pick.id}"]`);
+      copyText(pick.text, `Случайный хук #${String(pick.id).padStart(2, "0")} скопирован ✓`, this, card);
       if (card) {
         card.scrollIntoView({ behavior: "smooth", block: "center" });
         card.style.borderColor = "#DF487B";
